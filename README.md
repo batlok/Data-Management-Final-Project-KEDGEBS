@@ -3,6 +3,7 @@
 
 Batuhan Uzunlar, Anbuchelvan MANIVANNAN, Ali Esmaeil Zadeh, and Likit Poojari SUNDARA.
 
+Project Scenerio: An operations analyst uses the Olist database to understand where the marketplace operates, how customers pay, which orders involve multiple sellers, and how customers rate their orders.
 
 # Exploring Olist Orders and Marketplace Geography with SQL
 
@@ -22,13 +23,29 @@ We created new tables that include necessary columns.
 ## Analysis
 
 
-| Query | Business question | SQL approach |
-| --- | --- | --- |
-| 1 | Which orders purchased in January 2018 have the status `shipped`? | Filter by status and purchase timestamp, then sort the orders chronologically. |
-| 2 | Which states have at least one customer but no sellers in the dataset? | Use `EXCEPT` to subtract seller states from customer states after excluding missing state codes. |
-| 3 | Which city–state pairs appear among customers or sellers? | Use `UNION` to combine both lists, remove duplicate pairs, and sort by state and city. |
+## Business Questions
 
-The first query uses the purchase date to define the January cohort. An order purchased in January and shipped in February can therefore appear in the results if its recorded status is `shipped`.
+### Order Activity and Marketplace Geography
+
+1. Which orders were purchased in January 2018 and have the status `shipped`?
+2. Which states have customers but no sellers in the dataset?
+3. Which city–state pairs appear in the customer records, the seller records, or both?
+4. Which five customer states have the most orders?
+
+### Payments and Seller Activity
+
+5. What is the total amount paid through each payment method?
+6. Which orders contain items from more than one seller?
+7. Which ten sellers have the highest total sales value, excluding freight charges?
+8. Which orders have a total payment amount above the average across all paid orders?
+
+### Customer Reviews, Freight Costs, and Cancellations
+
+9. What is the average review score for each customer state?
+10. Among reviews with a written comment, how does average comment length vary by review score?
+11. Which five customer states have the highest average freight cost per order?
+12. Among customer states with at least 100 orders, which have the highest cancellation rates?
+
 
 ## Database structure
 
