@@ -160,6 +160,50 @@ GROUP by paymet_type
 HAVING count(*) >= 100
 ORDER by total_paid desc;
 
+
+--Question 6. Which order statuses have at least 25 orders containing an item whose freight cost is greater than its item price, and how many such orders fall into each status?
+SELECT order_status,
+       COUNT(DISTINCT order_id) AS high_freight_orders
+FROM ORDERS
+WHERE order_status IS NOT NULL
+  AND order_id IN (
+      SELECT order_id
+      FROM ORDER_ITEMS
+      WHERE freight_value > price
+  )
+GROUP BY order_status
+HAVING COUNT(DISTINCT order_id) >= 25
+ORDER BY high_freight_orders DESC;
+
+
+--Question 7. How many distinct orders had more than one payment record (payment_sequential > 1), and what is the average payment value across those split-payment records?
+
+SELECT COUNT(DISTINCT order_id) AS split_payment_orders,
+       ROUND(AVG(payment_value), 2) AS avg_split_payment_value
+FROM PAYMENT
+WHERE payment_sequential > 1
+  AND order_id IN (
+      SELECT order_id
+      FROM ORDERS
+  );
+
+--Question 8. Which sellers have at least 15 order items whose shipping_limit_ts falls in the year 2018 (>= '2018-01-01'), and how many such items does each have?
+
+SELECT seller_id,
+       COUNT(*) AS items_2018_limit
+FROM ORDER_ITEMS
+WHERE shipping_limit_ts >= '2018-01-01'
+  AND order_id IN (
+      SELECT order_id
+      FROM ORDERS
+      WHERE order_status IS NOT NULL
+  )
+GROUP BY seller_id
+HAVING COUNT(*) >= 15
+ORDER BY items_2018_limit DESC;
+
+
+
 --Question 9. Ranking the sellers based on their reviews (atleast 30)  from best to worst average review score
 SELECT s.seller_id, s.seller_state, s.seller_city, count(*) as reviewed_orders,  round(	avg(r.review_score),2) as avg_score
 FROM SELLERS s
