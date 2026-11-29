@@ -106,7 +106,7 @@ DROP TABLE olist_orders_dataset;
 DROP TABLE olist_products_dataset;
 DROP TABLE olist_sellers_dataset;
 
---Question1
+--Question 1
 SELECT order_id, customer_id, order_purchase_timestamp
 FROM ORDERS
 WHERE order_status = 'shipped'
@@ -114,7 +114,7 @@ AND order_purchase_timestamp >= '2018-01-01'
 AND order_purchase_timestamp < '2018-02-01'
 ORDER BY order_purchase_timestamp;
 
---Question2
+--Question 2
 SELECT state_ AS state
 FROM CUSTOMERS
 WHERE state_ IS NOT NULL
@@ -124,7 +124,7 @@ FROM SELLERS
 WHERE seller_state IS NOT NULL
 ORDER BY state;
 
---Question3
+--Question 3
 SELECT city, state_ AS state
 FROM CUSTOMERS
 UNION
@@ -132,7 +132,7 @@ SELECT seller_city, seller_state
 FROM SELLERS
 ORDER BY state, city;
 
---Q4. Finding the percentage of total orders purchased by customers in a different state of residence from the seller.
+--Question 4. Finding the percentage of total orders purchased by customers in a different state of residence from the seller.
 SELECT total_orders, cross_orders, round(100 * cross_orders / total_orders,2) as pct_cross_state
 FROM(
 			SELECT  
@@ -146,7 +146,7 @@ FROM(
 					  AND c.state_ <> s.seller_state) as cross_orders
 );
 
---Q5. Finding which payment method is predominantly used by customers along with the total orders, payment value, min, max, and percentage share of all payment. 
+--Question 5. Finding which payment method is predominantly used by customers along with the total orders, payment value, min, max, and percentage share of all payment. 
 SELECT paymet_type as Payment_method, 
 				 count(*) as Payments,
 				 count(DISTINCT order_id) as total_orders,
@@ -160,7 +160,7 @@ GROUP by paymet_type
 HAVING count(*) >= 100
 ORDER by total_paid desc;
 
---Q6. Ranking the sellers based on their reviews (atleast 30)  from best to worst average review score
+--Question 9. Ranking the sellers based on their reviews (atleast 30)  from best to worst average review score
 SELECT s.seller_id, s.seller_state, s.seller_city, count(*) as reviewed_orders,  round(	avg(r.review_score),2) as avg_score
 FROM SELLERS s
 JOIN (SELECT DISTINCT order_id, seller_id FROM ORDER_ITEMS) os
