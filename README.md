@@ -30,21 +30,20 @@ We created new tables that include necessary columns.
 1. Which orders were purchased in January 2018 and have the status `shipped`?
 2. Which states have customers but no sellers in the dataset?
 3. Which city–state pairs appear in the customer records, the seller records, or both?
-4. Among orders with at least one item, how many and what percentage involve at least one seller located in a different state from the customer?
-
+4.  Finding the percentage of total orders purchased by customers in a different state of residence from the seller.
 ### Payments, Freight, and Shipping Deadlines
 
-5. Among payment methods with at least 100 payment records, how many payments and distinct orders does each method account for? What are its total, average, minimum, and maximum payment amounts, and its share of total payment value?
-6. Which order statuses have at least 25 orders in which the freight charge exceeds the item price for at least one item, and how many such orders does each status have?
-7. How many orders have a second or later payment record, and what is the average value of those additional payments?
-8. Among orders with a recorded status, which sellers have at least 15 items with a shipping deadline on or after January 1, 2018, and how many qualifying items does each seller have?
+5. Finding which payment method is predominantly used by customers along with the total orders, payment value, min, max, and percentage share of all payment.
+6. Which order statuses have at least 25 orders containing an item whose freight cost is greater than its item price, and how many such orders fall into each status?
+7.How many distinct orders had more than one payment record (payment_sequential > 1), and what is the average payment value across those split-payment records?
+8. Which sellers have at least 15 order items whose shipping_limit_ts falls in the year 2018 (>= '2018-01-01'), and how many such items does each have?
 
 ### Sellers and Customer Reviews
 
-9. Among sellers associated with at least 30 order reviews, which have the highest average review scores, and where are they located?
-10. Which orders contain items from more than one seller, and how many distinct sellers are involved in each order?
-11. Which five states have the most registered sellers, and how many sellers are registered in each?
-12. How many customer reviews have each review score, and what percentage of all reviews does each score represent?
+9. Ranking the sellers based on their reviews (atleast 30)  from best to worst average review score
+10.  Which orders involve more than one seller?
+11.  Which five states have the highest number of sellers?
+12. What percentage of customer reviews corresponds to each review score?
 
 
 ## Database structure
