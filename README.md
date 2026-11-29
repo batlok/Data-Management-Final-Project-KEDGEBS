@@ -34,8 +34,8 @@ We created new tables that include necessary columns.
 
 ### Payments and Seller Activity
 
-5. What is the total amount paid through each payment method?
-6. Which orders contain items from more than one seller?
+5. Finding which payment menthod was predominantly used by customers along with min, max purchase value and total orders?
+6. Which orders contain items from more than one seller? --
 7. Which ten sellers have the highest total sales value, excluding freight charges?
 8. Which orders have a total payment amount above the average across all paid orders?
 
