@@ -124,11 +124,11 @@ FROM SELLERS
 WHERE seller_state IS NOT NULL
 ORDER BY state;
 
---Question 3
-SELECT city, state_ AS state
+-- Question 3
+SELECT UPPER(city) AS city, state_ AS state
 FROM CUSTOMERS
 UNION
-SELECT seller_city, seller_state
+SELECT UPPER(seller_city) AS city, seller_state AS state
 FROM SELLERS
 ORDER BY state, city;
 
