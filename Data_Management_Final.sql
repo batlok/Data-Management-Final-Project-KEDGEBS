@@ -39,13 +39,14 @@ CREATE TABLE ORDER_ITEMS (
 			 FOREIGN KEY(seller_id) REFERENCES SELLERS(seller_id)
 );
 
-CREATE TABLE PAYMENT(
-             order_id TEXT,
-			 paymet_type TEXT,
-			 payment_installments char(2),
-			 payment_value NUMERIC(3,2),
-			 FOREIGN KEY(order_id) REFERENCES ORDERS(order_id)
-			 
+CREATE TABLE PAYMENT (
+    order_id TEXT NOT NULL,
+    payment_sequential INTEGER NOT NULL,
+    paymet_type TEXT,
+    payment_installments CHAR(2),
+    payment_value NUMERIC(3,2),
+    PRIMARY KEY (order_id, payment_sequential),
+    FOREIGN KEY (order_id) REFERENCES ORDERS(order_id)
 );
 
 CREATE TABLE REVIEWS (
@@ -66,9 +67,18 @@ SELECT order_id, customer_id, order_status,
        order_purchase_timestamp
 FROM olist_orders_dataset;
 
-INSERT INTO PAYMENT
-SELECT order_id, payment_type,
-       payment_installments, payment_value
+INSERT INTO PAYMENT (
+    order_id,
+    payment_sequential,
+    paymet_type,
+    payment_installments,
+    payment_value
+)
+SELECT order_id,
+       payment_sequential,
+       payment_type,
+       payment_installments,
+       payment_value
 FROM olist_order_payments_dataset;
 
 INSERT INTO PRODUCT
