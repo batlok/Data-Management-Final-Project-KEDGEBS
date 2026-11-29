@@ -30,7 +30,7 @@ We created new tables that include necessary columns.
 1. Which orders were purchased in January 2018 and have the status `shipped`?
 2. Which states have customers but no sellers in the dataset?
 3. Which city–state pairs appear in the customer records, the seller records, or both?
-4. Which five customer states have the most orders?
+4. What is the percentage of orders where customers and sellers belong to a different state ?
 
 ### Payments and Seller Activity
 
