@@ -41,7 +41,7 @@ We created new tables that include necessary columns.
 
 ### Customer Reviews, Freight Costs, and Cancellations
 
-9. What is the average review score for each customer state?
+9. Ranking the sellers based on review score (atleast 30 reviews).
 10. Among reviews with a written comment, how does average comment length vary by review score?
 11. Which five customer states have the highest average freight cost per order?
 12. Among customer states with at least 100 orders, which have the highest cancellation rates?
