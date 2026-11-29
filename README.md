@@ -30,21 +30,21 @@ We created new tables that include necessary columns.
 1. Which orders were purchased in January 2018 and have the status `shipped`?
 2. Which states have customers but no sellers in the dataset?
 3. Which city–state pairs appear in the customer records, the seller records, or both?
-4. What is the percentage of orders where customers and sellers belong to a different state ?
+4. Among orders with at least one item, how many and what percentage involve at least one seller located in a different state from the customer?
 
-### Payments and Seller Activity
+### Payments, Freight, and Shipping Deadlines
 
-5. Finding which payment menthod was predominantly used by customers along with min, max purchase value and total orders?
-6. Which orders contain items from more than one seller? --
-7. Which ten sellers have the highest total sales value, excluding freight charges?
-8. Which orders have a total payment amount above the average across all paid orders?
+5. Among payment methods with at least 100 payment records, how many payments and distinct orders does each method account for? What are its total, average, minimum, and maximum payment amounts, and its share of total payment value?
+6. Which order statuses have at least 25 orders in which the freight charge exceeds the item price for at least one item, and how many such orders does each status have?
+7. How many orders have a second or later payment record, and what is the average value of those additional payments?
+8. Among orders with a recorded status, which sellers have at least 15 items with a shipping deadline on or after January 1, 2018, and how many qualifying items does each seller have?
 
-### Customer Reviews, Freight Costs, and Cancellations
+### Sellers and Customer Reviews
 
-9. Ranking the sellers based on review score (atleast 30 reviews).
-10. Among reviews with a written comment, how does average comment length vary by review score?
-11. Which five customer states have the highest average freight cost per order?
-12. Among customer states with at least 100 orders, which have the highest cancellation rates?
+9. Among sellers associated with at least 30 order reviews, which have the highest average review scores, and where are they located?
+10. Which orders contain items from more than one seller, and how many distinct sellers are involved in each order?
+11. Which five states have the most registered sellers, and how many sellers are registered in each?
+12. How many customer reviews have each review score, and what percentage of all reviews does each score represent?
 
 
 ## Database structure
