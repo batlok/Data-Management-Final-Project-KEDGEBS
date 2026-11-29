@@ -214,3 +214,32 @@ JOIN REVIEWS r
 GROUP BY s.seller_id
 HAVING COUNT(*) >= 30
 ORDER BY avg_score DESC, reviewed_orders DESC;
+--Question 10. Which orders involve more than one seller?
+
+SELECT order_id,
+       COUNT(DISTINCT seller_id) AS total_sellers
+FROM ORDER_ITEMS
+GROUP BY order_id
+HAVING COUNT(DISTINCT seller_id) > 1
+ORDER BY total_sellers DESC;
+
+
+--Question 11. Which five states have the highest number of sellers?
+
+SELECT seller_state,
+       COUNT(*) AS total_sellers
+FROM SELLERS
+GROUP BY seller_state
+ORDER BY total_sellers DESC
+LIMIT 5;
+
+
+--Question 12. What percentage of customer reviews corresponds to each review score?
+
+SELECT review_score,
+       COUNT(*) AS total_reviews,
+       ROUND(100.0 * COUNT(*) /
+       (SELECT COUNT(*) FROM REVIEWS), 2) AS percentage
+FROM REVIEWS
+GROUP BY review_score
+ORDER BY review_score;
