@@ -131,3 +131,42 @@ UNION
 SELECT seller_city, seller_state
 FROM SELLERS
 ORDER BY state, city;
+
+--Q4. Finding the percentage of total orders purchased by customers in a different state of residence from the seller.
+SELECT total_orders, cross_orders, round(100 * cross_orders / total_orders,2) as pct_cross_state
+FROM(
+			SELECT  
+				(SELECT count(DISTINCT order_id) FROM ORDER_ITEMS) as total_orders,
+				(SELECT count(DISTINCT oi.order_id)
+				  FROM CUSTOMERS c, ORDERS o, ORDER_ITEMS oi, SELLERS s
+
+				  WHERE o.customer_id = c.customer_id
+					  AND  o.order_id = oi.order_id
+					  AND oi.seller_id = s.seller_id
+					  AND c.state_ <> s.seller_state) as cross_orders
+);
+
+--Q5. Finding which payment method is predominantly used by customers along with the total orders, payment value, min, max, and percentage share of all payment. 
+SELECT paymet_type as Payment_method, 
+				 count(*) as Payments,
+				 count(DISTINCT order_id) as total_orders,
+				 round(	sum(	payment_value),2) as total_paid,
+				 round(	avg(	payment_value),2) as avg_paid,
+				 min(	payment_value) as min_payment,
+				 max(payment_value) as max_payment,
+				 round(100 * sum(payment_value) / (SELECT sum(payment_value)	FROM PAYMENT), 2) as pct_of_total
+FROM PAYMENT
+GROUP by paymet_type
+HAVING count(*) >= 100
+ORDER by total_paid desc;
+
+--Q6. Ranking the sellers based on their reviews (atleast 30)  from best to worst average review score
+SELECT s.seller_id, s.seller_state, s.seller_city, count(*) as reviewed_orders,  round(	avg(r.review_score),2) as avg_score
+FROM SELLERS s
+JOIN (SELECT DISTINCT order_id, seller_id FROM ORDER_ITEMS) os
+			on os.seller_id = s.seller_id
+JOIN REVIEWS r
+			on r.order_id = os.order_id
+GROUP BY s.seller_id
+HAVING COUNT(*) >= 30
+ORDER BY avg_score DESC, reviewed_orders DESC;
